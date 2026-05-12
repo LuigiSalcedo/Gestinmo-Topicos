@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: gestinmo_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d gestinmo_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./gestinmo
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      GESTINMO_DATABASE_CONNECTION: jdbc:postgresql://postgres:5432/gestinmo_db
+      GESTINMO_DATABASE_USERNAME: ${DB_USER}
+      GESTINMO_DATABASE_PASSWORD: ${DB_PASSWORD}
+      GESTINMO_DATABASE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+      GESTINMO_JWT_SECRET: ${JWT_SECRET}
+      GESTINMO_GOOGLE_CREDENTIALS: ${GOOGLE_CREDENTIALS:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build: ./Gestinmo-Front
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

@@ -1,0 +1,4 @@
+CREATE TABLE catchment_types(
+    ID SERIAL PRIMARY KEY,
+    NAME TEXT NOT NULL
+);
