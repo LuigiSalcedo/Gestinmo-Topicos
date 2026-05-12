@@ -7,7 +7,11 @@ Explicación de como ejecutar Gestinmo con fines académicos para realizar pente
 
 ## Authors
 
-- [@LuigiSalcedo](https://www.github.com/LuigiSalcedo)
+- Isabella Alvarado
+- Kevin Carmona
+- Mario Martinez
+- César Salcedo
+- Yurleis Zuluaga
 
 
 ## Environment Variables
